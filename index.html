@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="갤럽 CliftonStrengths 모델 기반 강점 기반 리더십(Strengths-based Leadership)가이드">
+    <meta name="keywords" content="강점 기반 리더십, CliftonStrengths, 갤럽, 리더십 개발, 실행력, 영향력, 관계구축, 전략적 적응">
+    <title>강점 기반 리더십 모델 가이드 | CliftonStrengths</title>
+    
+    <style>
+        /* CSS Variables for theming */
+        :root {
+            --bg: #fafafa;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --accent: #0891b2;
+            --accent-light: #e0f7fa;
+            --border: #e5e7eb;
+            --success: #059669;
+            --warning: #d97706;
+            --lg-red: #A50034;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg: #111827;
+            --card: #1f2937;
+            --text: #f9fafb;
+            --muted: #9ca3af;
+            --accent: #06b6d4;
+            --accent-light: #164e63;
+            --border: #374151;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            transition: var(--transition);
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--accent);
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin-top: 3rem;
+        }
+
+        h3 {
+            font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            max-width: 72ch;
+        }
+
+        strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Header and Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a:focus {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Theme toggle */
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            width: 2.5rem;
+            height: 2.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* Main content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--accent-light), var(--bg));
+            border-radius: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--muted);
+            margin-bottom: 2rem;
+            max-width: 60ch;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0a7d92;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--card);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+                 /* Cards and Grid */
+         .card-grid {
+             display: grid;
+             grid-template-columns: repeat(2, 1fr);
+             gap: 1.5rem;
+             margin-top: 2rem;
+         }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            page-break-inside: avoid;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .card-title {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title-main {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+                 .card-title-sub {
+             font-size: 0.9rem;
+             color: var(--muted);
+             font-style: italic;
+         }
+
+         .card-title-sub .first-letter {
+             font-size: 1.25rem;
+             font-weight: 700;
+             color: var(--lg-red);
+         }
+
+        .card-definition {
+            margin-bottom: 1rem;
+            color: var(--muted);
+        }
+
+        .card-role {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Badges */
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .badge {
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Copy button */
+        .copy-btn {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 0.25rem;
+            padding: 0.5rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--muted);
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Lists */
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* Callouts */
+        aside {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+
+        /* Summary badges section */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .summary-badge {
+            background: var(--card);
+            border: 2px solid var(--accent);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .summary-badge-title {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 3rem;
+            height: 3rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            z-index: 50;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            color: var(--muted);
+            margin-top: 4rem;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+                         .card-grid {
+                 grid-template-columns: 1fr 1fr;
+                 gap: 1rem;
+             }
+
+            .back-to-top {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            header, .nav-controls, .back-to-top, .copy-btn, .btn {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .card {
+                border: 1px solid #ddd !important;
+                box-shadow: none !important;
+                page-break-inside: avoid;
+                margin-bottom: 1rem;
+            }
+
+            section {
+                page-break-before: auto;
+                page-break-after: auto;
+            }
+
+            h1, h2, h3 {
+                page-break-after: avoid;
+            }
+        }
+
+        /* Focus styles for accessibility */
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Animation for theme toggle */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .theme-toggle.spinning {
+            animation: spin 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav role="navigation" aria-label="주요 네비게이션">
+            <a href="#" class="nav-brand">강점 기반 리더십</a>
+            
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" aria-label="다크모드 전환">🌙</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>강점 기반 리더십(Strengths-based Leadership)</h1>
+            <p class="hero-subtitle">Clifton Strengths 모델을 통한 개인 리더십 강점 인식과 활용</p>
+
+            </div>
+        </section>
+
+        <!-- Introduction Section -->
+        <section id="intro">
+            <h2>개요</h2>
+                         <aside>
+                 <strong>💡 갤럽(Gallup)의 Clifton Strengths 모델</strong>은 개인의 고유한 강점을 식별하고 이를 최대한 발휘할 수 있도록 돕는 리더십 접근법 입니다.<br>
+                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;이 모델은 리더십 평가와 개발 과정에서 널리 활용되며, 특히 <strong>리더십 행동 전환율 제고</strong>와 <strong>조직 성과 향상</strong>에 중점을 둡니다.
+             </aside>
+            
+        </section>
+
+        <!-- Features Section -->
+        <section id="features">
+            <h2>핵심 특징</h2>
+            <ul>
+                <li><strong>개인화된 리더십 개발</strong>
+                    <br>개인의 고유한 강점을 파악하여 자신의 리더십 스타일에 맞게 개발.
+                    <br>특정 강점에만 의존하지 않고 여러 강점을 조합해 활용함으로써 효율성 극대화.</li>
+                
+                <li><strong>강점의 동기화와 조정</strong>
+                    <br>강점을 균형 있게 사용하여 다양한 상황에 대응.
+                    <br>약점을 보완하기보다는 강점이 발휘될 수 있는 구조 설계에 집중.</li>
+                
+                <li><strong>성공에 대한 명확한 정의</strong>
+                    <br>성공의 의미를 구체적으로 정의하고, 자신의 강점을 통해 이를 실현.
+                    <br>강점을 통한 긍정적 영향력에 초점.</li>
+            </ul>
+        </section>
+
+        <!-- Four Domains Section -->
+        <section id="domains">
+            <h2>리더십의 4가지 핵심 영역(EIRS모델)</h2>
+            <div class="card-grid">
+                <!-- 실행력 카드 -->
+                <article class="card">
+                    <span class="card-icon">⚡</span>
+                                         <div class="card-title">
+                         <span class="card-title-main">실행력</span>
+                         <span class="card-title-sub">(<span class="first-letter">E</span>xecuting)</span>
+                     </div>
+                    <div class="card-definition">
+                        <strong>정의:</strong> 일을 끝까지 성사시키는 추진력을 발휘하는 능력.
+                    </div>
+                    <div class="card-role">
+                        <strong>리더십 역할:</strong> 목표 달성을 위해 체계적으로 계획을 실행하고, 결과를 만들어내는 힘을 제공.
+                    </div>
+                    <div>
+                        <strong>세부 역량 목록:</strong>
+                                                 <div class="badges">
+                             <span class="badge">추진력</span>
+                             <span class="badge">결단력</span>
+                             <span class="badge">원칙 준수</span>
+                             <span class="badge">자기 성찰</span>
+                             <span class="badge">엄정한 인사</span>
+                         </div>
+                    </div>
+                </article>
+
+                <!-- 영향력 카드 -->
+                <article class="card">
+                    <span class="card-icon">🎯</span>
+                                         <div class="card-title">
+                         <span class="card-title-main">영향력</span>
+                         <span class="card-title-sub">(<span class="first-letter">I</span>nfluencing)</span>
+                     </div>
+                    <div class="card-definition">
+                        <strong>정의:</strong> 아이디어를 외부로 알리고, 타인에게 동기부여와 설득을 통해 영향을 미치는 능력.
+                    </div>
+                    <div class="card-role">
+                        <strong>리더십 역할:</strong> 팀과 조직의 목소리를 대외적으로 드러내고, 변화를 주도.
+                    </div>
+                    <div>
+                        <strong>세부 역량 목록:</strong>
+                                                 <div class="badges">
+                             <span class="badge">고객가치 최우선</span>
+                             <span class="badge">커뮤니케이션</span>
+                             <span class="badge">높은 목표 도전</span>
+                             <span class="badge">인재 확보 열의</span>
+                         </div>
+                    </div>
+                </article>
+
+                <!-- 관계 구축력 카드 -->
+                <article class="card">
+                    <span class="card-icon">🤝</span>
+                                         <div class="card-title">
+                         <span class="card-title-main">관계 구축력</span>
+                         <span class="card-title-sub">(<span class="first-letter">R</span>elationship Building)</span>
+                     </div>
+                    <div class="card-definition">
+                        <strong>정의:</strong> 강한 신뢰와 유대감을 기반으로 팀과 조직을 하나로 묶는 능력.
+                    </div>
+                    <div class="card-role">
+                        <strong>리더십 역할:</strong> 협업, 팀워크, 공감적 관계 형성을 통해 지속 가능한 성과 창출.
+                    </div>
+                    <div>
+                        <strong>세부 역량 목록:</strong>
+                                                 <div class="badges">
+                             <span class="badge">협업과 팀워크</span>
+                             <span class="badge">모티베이션</span>
+                             <span class="badge">타인 존중</span>
+                             <span class="badge">인재의 지속 성장 관심</span>
+                         </div>
+                    </div>
+                </article>
+
+                <!-- 전략적 적응 카드 -->
+                <article class="card">
+                    <span class="card-icon">🧭</span>
+                                         <div class="card-title">
+                         <span class="card-title-main">전략적 적응</span>
+                         <span class="card-title-sub">(<span class="first-letter">S</span>trategic Adaptation)</span>
+                     </div>
+                    <div class="card-definition">
+                        <strong>정의:</strong> 미래 지향적 사고와 분석을 통해 최적의 의사결정을 내리는 능력.
+                    </div>
+                    <div class="card-role">
+                        <strong>리더십 역할:</strong> 인사이트를 바탕으로 변화와 문제 해결을 이끌며, 조직의 장기적 방향성을 제시.
+                    </div>
+                    <div>
+                        <strong>세부 역량 목록:</strong>
+                                                 <div class="badges">
+                             <span class="badge">통찰력</span>
+                             <span class="badge">전략적 사고/행동</span>
+                             <span class="badge">트렌드 센싱</span>
+                             <span class="badge">지속 학습</span>
+                         </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Model Significance Section -->
+        <section id="meaning">
+            <h2>모델의 의미</h2>
+            <ul>
+                <li>리더십 역량을 단일 기준으로 평가하는 한계를 보완</li>
+                <li>강점을 토대로 한 개인 맞춤형 리더십 개발 가능</li>
+                <li>팀/조직 차원의 강점 시너지 창출</li>
+                <li>개인 성과 및 조직 몰입도 제고에 기여</li>
+            </ul>
+            
+          
+        </section>
+
+    </main>
+
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop" aria-label="맨 위로 이동">↑</button>
+
+    <script>
+        // Dark mode functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 
+                           (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        
+        if (currentTheme === 'dark') {
+            body.setAttribute('data-theme', 'dark');
+            themeToggle.textContent = '☀️';
+        }
+
+        themeToggle.addEventListener('click', function() {
+            // Add spinning animation
+            this.classList.add('spinning');
+            
+            setTimeout(() => {
+                this.classList.remove('spinning');
+                
+                if (body.getAttribute('data-theme') === 'dark') {
+                    body.removeAttribute('data-theme');
+                    localStorage.setItem('theme', 'light');
+                    this.textContent = '🌙';
+                } else {
+                    body.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    this.textContent = '☀️';
+                }
+            }, 250);
+        });
+
+        // Back to top button functionality
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Copy badge functionality
+        function copyBadges(button) {
+            const badges = button.previousElementSibling.querySelectorAll('.badge');
+            const badgeTexts = Array.from(badges).map(badge => badge.textContent);
+            const textToCopy = badgeTexts.join(', ');
+            
+            navigator.clipboard.writeText(textToCopy).then(function() {
+                const originalText = button.textContent;
+                button.textContent = '✅ 복사됨!';
+                button.style.color = 'var(--success)';
+                
+                setTimeout(function() {
+                    button.textContent = originalText;
+                    button.style.color = '';
+                }, 2000);
+            }).catch(function() {
+                alert('복사에 실패했습니다. 브라우저에서 수동으로 복사해주세요.');
+            });
+        }
+
+        // Copy all content functionality
+        function copyAllContent() {
+            const mainContent = document.querySelector('main');
+            const textContent = mainContent.innerText;
+            
+            navigator.clipboard.writeText(textContent).then(function() {
+                alert('✅ 전체 내용이 클립보드에 복사되었습니다!');
+            }).catch(function() {
+                alert('❌ 복사에 실패했습니다. 브라우저에서 Ctrl+A로 전체 선택 후 Ctrl+C로 복사해주세요.');
+            });
+        }
+
+        // Set last updated date
+        document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('ko-KR', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Keyboard navigation enhancement
+        document.addEventListener('keydown', function(e) {
+            // Press 'T' to toggle theme
+            if (e.key === 't' || e.key === 'T') {
+                if (!e.ctrlKey && !e.altKey && !e.metaKey) {
+                    if (document.activeElement.tagName !== 'INPUT' && 
+                        document.activeElement.tagName !== 'TEXTAREA') {
+                        themeToggle.click();
+                    }
+                }
+            }
+            
+            // Press 'P' to print
+            if (e.key === 'p' || e.key === 'P') {
+                if (e.ctrlKey || e.metaKey) {
+                    // Let browser handle Ctrl+P naturally
+                    return;
+                } else if (!e.altKey) {
+                    if (document.activeElement.tagName !== 'INPUT' && 
+                        document.activeElement.tagName !== 'TEXTAREA') {
+                        e.preventDefault();
+                        window.print();
+                    }
+                }
+            }
+        });
+
+        // Add loading animation for print
+        window.addEventListener('beforeprint', function() {
+            document.body.style.cursor = 'wait';
+        });
+
+        window.addEventListener('afterprint', function() {
+            document.body.style.cursor = '';
+        });
+
+        // Intersection Observer for scroll effects (optional enhancement)
+        if ('IntersectionObserver' in window) {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe cards for subtle animation
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        }
+
+        // Performance optimization: Debounce scroll events
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Apply debounced scroll handler
+        const debouncedScrollHandler = debounce(function() {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        }, 10);
+
+        window.removeEventListener('scroll', window.scrollHandler);
+        window.addEventListener('scroll', debouncedScrollHandler);
+    </script>
+</body>
+</html>
